@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="sl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Butična pomoč na domu – z eleganco in srcem</title>
+  <meta name="description"
+    content="Pomoč na domu za starejše in vse, ki potrebujejo podporo pri vsakdanjih opravilih. Čiščenje, nakupi, spremstvo in druženje – po vaši meri, diskretno in s spoštovanjem.">
+
+  <!-- Fonts: Cormorant Garamond (headings) + Jost (body text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- =========================================================
+       ICON LIBRARY
+       All icons are defined once here and reused below with:
+       <svg class="icon"><use href="#icon-name"></use></svg>
+       ========================================================= -->
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-phone" viewBox="0 0 24 24">
+      <path
+        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+    </symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24">
+      <rect width="20" height="16" x="2" y="4" rx="2" />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+    </symbol>
+    <symbol id="icon-map-pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+      <circle cx="12" cy="10" r="3" />
+    </symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24">
+      <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+      <circle cx="12" cy="13" r="3" />
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 6v6l4 2" />
+    </symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24">
+      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+      <circle cx="12" cy="7" r="4" />
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <rect width="18" height="11" x="3" y="11" rx="2" />
+      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+    </symbol>
+    <symbol id="icon-shield-check" viewBox="0 0 24 24">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+      <path d="m9 12 2 2 4-4" />
+    </symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      <path d="M9 22V12h6v10" />
+    </symbol>
+    <symbol id="icon-basket" viewBox="0 0 24 24">
+      <path d="m15 11-1 9" />
+      <path d="m19 11-4-7" />
+      <path d="M2 11h20" />
+      <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4" />
+      <path d="M4.5 15.5h15" />
+      <path d="m5 11 4-7" />
+      <path d="m9 11 1 9" />
+    </symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    </symbol>
+    <symbol id="icon-person" viewBox="0 0 24 24">
+      <circle cx="12" cy="5" r="1.5" />
+      <path d="m9 20 3-6 3 6" />
+      <path d="m6 8 6 2 6-2" />
+      <path d="M12 10v4" />
+    </symbol>
+    <symbol id="icon-cabinet" viewBox="0 0 24 24">
+      <rect width="18" height="18" x="3" y="3" rx="2" />
+      <path d="M12 3v18" />
+      <path d="M3 12h18" />
+    </symbol>
+    <symbol id="icon-sprout" viewBox="0 0 24 24">
+      <path d="M7 20h10" />
+      <path d="M10 20c5.5-2.5.8-6.4 3-10" />
+      <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" />
+      <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" />
+    </symbol>
+    <symbol id="icon-package" viewBox="0 0 24 24">
+      <path d="m7.5 4.27 9 5.15" />
+      <path
+        d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+      <path d="m3.3 7 8.7 5 8.7-5" />
+      <path d="M12 22V12" />
+    </symbol>
+    <symbol id="icon-car" viewBox="0 0 24 24">
+      <path
+        d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
+      <circle cx="7" cy="17" r="2" />
+      <path d="M9 17h6" />
+      <circle cx="17" cy="17" r="2" />
+    </symbol>
+    <symbol id="icon-spray-bottle" viewBox="0 0 24 24">
+      <path d="M10 2h5l2 3h-7z" />
+      <path d="M11 5v3" />
+      <path d="M8 8h6l2 4v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-8z" />
+    </symbol>
+    <symbol id="icon-house" viewBox="0 0 24 24">
+      <path d="M3 10.5 12 3l9 7.5" />
+      <path d="M5 9v11h14V9" />
+      <path d="M10 20v-5h4v5" />
+    </symbol>
+    <symbol id="icon-paint-roller" viewBox="0 0 24 24">
+      <rect width="16" height="6" x="2" y="2" rx="2" />
+      <path d="M10 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+      <rect width="4" height="6" x="8" y="16" rx="1" />
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16" />
+      <path d="M4 12h16" />
+      <path d="M4 17h16" />
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </symbol>
+  </svg>
+
+
+  <!-- =========================================================
+       HEADER SECTION
+       ========================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <a href="#domov" class="logo" aria-label="Butična pomoč na domu – na vrh strani">
+        <!-- LOGO PLACEHOLDER
+             When you have the PNG, replace the <span> below with:
+             <img src="images/logo.png" alt="" class="logo-image">
+             (If your PNG already contains the text, also delete .logo-text) -->
+        <span class="logo-placeholder">LOGO</span>
+        <span class="logo-text">
+          <span class="logo-name">Butična pomoč na domu</span>
+          <span class="logo-tagline">z eleganco</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Odpri meni">
+        <svg class="icon icon-open">
+          <use href="#icon-menu"></use>
+        </svg>
+        <svg class="icon icon-close">
+          <use href="#icon-close"></use>
+        </svg>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Glavna navigacija">
+        <ul class="nav-links">
+          <li><a href="#storitve" class="nav-link">Storitve</a></li>
+          <li><a href="#cenik" class="nav-link">Cenik</a></li>
+          <li><a href="#o-meni" class="nav-link">O meni</a></li>
+          <li><a href="#kontakt" class="nav-link">Kontakt</a></li>
+        </ul>
+        <a href="tel:+38631348794" class="button button-primary header-phone-button">
+          <svg class="icon">
+            <use href="#icon-phone"></use>
+          </svg>
+          031 348 794
+        </a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- =========================================================
+         HERO SECTION
+         ========================================================= -->
+    <section class="hero" id="domov">
+      <div class="container hero-inner">
+
+        <div class="hero-content">
+          <h1 class="hero-title">
+            Skrb na domu, <em class="hero-title-accent">z eleganco in srcem.</em>
+          </h1>
+          <p class="hero-text">
+            Pomagam starejšim in vsem, ki potrebujejo podporo pri vsakdanjih opravilih,
+            da lahko varno in dostojanstveno ostanejo v svojem domu.
+            Po vaši meri, diskretno in s spoštovanjem.
+          </p>
+          <div class="hero-buttons">
+            <a href="tel:+38631348794" class="button button-primary">Pokliči me</a>
+            <a href="#cenik" class="button button-outline">Oglejte si cenik</a>
+          </div>
+        </div>
+
+        <!-- HERO IMAGE PLACEHOLDER
+             Replace the .image-placeholder div with:
+             <img src="images/hero.jpg" alt="Jolanda pri delu"> -->
+        <div class="hero-image">
+          <div class="image-placeholder">
+            <svg class="icon image-placeholder-icon">
+              <use href="#icon-camera"></use>
+            </svg>
+            <span class="image-placeholder-label">Fotografija</span>
+            <span class="image-placeholder-caption">Jolanda pri delu</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         FEATURES STRIP SECTION (4 short benefits under the hero)
+         ========================================================= -->
+    <section class="features-strip" aria-label="Zakaj jaz">
+      <div class="container">
+        <ul class="features-list">
+
+          <li class="feature-item">
+            <svg class="icon feature-icon">
+              <use href="#icon-clock"></use>
+            </svg>
+            <div>
+              <h3 class="feature-title">Fleksibilen urnik</h3>
+              <p class="feature-text">Pridem takrat, ko me potrebujete.</p>
+            </div>
+          </li>
+
+          <li class="feature-item">
+            <svg class="icon feature-icon">
+              <use href="#icon-user"></use>
+            </svg>
+            <div>
+              <h3 class="feature-title">Individualen pristop</h3>
+              <p class="feature-text">Pomoč po vaši meri, brez šablon.</p>
+            </div>
+          </li>
+
+          <li class="feature-item">
+            <svg class="icon feature-icon">
+              <use href="#icon-lock"></use>
+            </svg>
+            <div>
+              <h3 class="feature-title">Diskretno in spoštljivo</h3>
+              <p class="feature-text">Vaš dom in zasebnost sta na prvem mestu.</p>
+            </div>
+          </li>
+
+          <li class="feature-item">
+            <svg class="icon feature-icon">
+              <use href="#icon-shield-check"></use>
+            </svg>
+            <div>
+              <h3 class="feature-title">Zanesljivost</h3>
+              <p class="feature-text">Vedno ista oseba, ki jo poznate.</p>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         SERVICES & PRICES SECTION
+         ========================================================= -->
+    <section class="services section" id="storitve">
+      <div class="container">
+
+        <header class="section-header">
+          <h2 class="section-title">Storitve in cene</h2>
+          <p class="section-subtitle">Čistila in osnovna oprema so vključeni v ceno. Minimalni obračun sta 2 uri.</p>
+        </header>
+
+        <!-- ---------- Service cards ---------- -->
+        <div class="services-grid" id="cenik">
+
+          <article class="service-card">
+            <div class="service-icon"><svg class="icon">
+                <use href="#icon-home"></use>
+              </svg></div>
+            <h3 class="service-title">Pospravljanje in čiščenje doma</h3>
+            <p class="service-description">Redno čiščenje, brisanje prahu, sesanje in pomivanje tal.</p>
+            <p class="service-price"><span class="price-amount">20 €</span> <span class="price-unit">/ uro</span></p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon"><svg class="icon">
+                <use href="#icon-basket"></use>
+              </svg></div>
+            <h3 class="service-title">Nakupi in opravki</h3>
+            <p class="service-description">Nakup živil in zdravil, plačilo položnic, pošta in drugi vsakdanji opravki.
+            </p>
+            <p class="service-price"><span class="price-amount">20 €</span> <span class="price-unit">/ uro</span></p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon"><svg class="icon">
+                <use href="#icon-users"></use>
+              </svg></div>
+            <h3 class="service-title">Pomoč in spremstvo</h3>
+            <p class="service-description">K zdravniku, v lekarno, na banko ali upravno enoto in varno nazaj domov.</p>
+            <p class="service-price"><span class="price-amount">20 €</span> <span class="price-unit">/ uro</span></p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon"><svg class="icon">
+                <use href="#icon-person"></use>
+              </svg></div>
+            <h3 class="service-title">Druženje in podpora</h3>
+            <p class="service-description">Pogovor, sprehod, branje in družabne igre, ko si nekdo vzame čas za vas.</p>
+            <p class="service-price"><span class="price-amount">20 €</span> <span class="price-unit">/ uro</span></p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon"><svg class="icon">
+                <use href="#icon-cabinet"></use>
+              </svg></div>
+            <h3 class="service-title">Organizacija omar in gospodinjska pomoč</h3>
+            <p class="service-description">Zlaganje perila, urejanje omar in pomoč pri vsakdanjih gospodinjskih
+              opravilih.</p>
+            <p class="service-price"><span class="price-amount">20 €</span> <span class="price-unit">/ uro</span></p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon"><svg class="icon">
+                <use href="#icon-sprout"></use>
+              </svg></div>
+            <h3 class="service-title">Urejanje doma in okolja</h3>
+            <p class="service-description">Skrb za vrt, balkon in rože ter manjša opravila okoli hiše.</p>
+            <p class="service-price"><span class="price-amount">22 €</span> <span class="price-unit">/ uro</span></p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon"><svg class="icon">
+                <use href="#icon-package"></use>
+              </svg></div>
+            <h3 class="service-title">Pomoč pri selitvi in premestitvi</h3>
+            <p class="service-description">Pakiranje, pospravljanje in urejanje prostorov pred selitvijo in po njej.</p>
+            <p class="service-price"><span class="price-amount">22 €</span> <span class="price-unit">/ uro</span></p>
+          </article>
+
+        </div>
+
+        <!-- ---------- Additional info box ---------- -->
+        <div class="info-box">
+          <h3 class="info-box-title">Dodatne informacije</h3>
+          <ul class="info-list">
+
+            <li class="info-item">
+              <svg class="icon info-icon">
+                <use href="#icon-clock"></use>
+              </svg>
+              <div>
+                <p class="info-label">Minimalni obračun</p>
+                <p class="info-value">2 uri</p>
+              </div>
+            </li>
+
+            <li class="info-item">
+              <svg class="icon info-icon">
+                <use href="#icon-car"></use>
+              </svg>
+              <div>
+                <p class="info-label">Prevoz izven območja</p>
+                <p class="info-value">0,50 € / km</p>
+              </div>
+            </li>
+
+            <li class="info-item">
+              <svg class="icon info-icon">
+                <use href="#icon-spray-bottle"></use>
+              </svg>
+              <div>
+                <p class="info-label">Čistila in oprema</p>
+                <p class="info-value">vključeno v ceno</p>
+              </div>
+            </li>
+
+            <li class="info-item">
+              <svg class="icon info-icon">
+                <use href="#icon-house"></use>
+              </svg>
+              <div>
+                <p class="info-label">Zelo zahtevna dela</p>
+                <p class="info-value">po predhodnem dogovoru</p>
+              </div>
+            </li>
+
+            <li class="info-item">
+              <svg class="icon info-icon">
+                <use href="#icon-paint-roller"></use>
+              </svg>
+              <div>
+                <p class="info-label">Po prenovi ali beljenju</p>
+                <p class="info-value">cena po ogledu</p>
+              </div>
+            </li>
+
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         ABOUT SECTION
+         ========================================================= -->
+    <section class="about section" id="o-meni">
+      <div class="container about-inner">
+
+        <!-- PORTRAIT PLACEHOLDER
+             Replace the .image-placeholder div with:
+             <img src="images/portret.jpg" alt="Jolanda"> -->
+        <div class="about-image">
+          <div class="image-placeholder">
+            <svg class="icon image-placeholder-icon">
+              <use href="#icon-user"></use>
+            </svg>
+            <span class="image-placeholder-label">Portret</span>
+            <span class="image-placeholder-caption">Jolanda</span>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <h2 class="section-title">O meni</h2>
+          <div class="about-text">
+            <p>
+              Skrb za starejše me spremlja že od desetega leta, ko sem se ob slovesu od dedka prvič globlje srečala z
+              minljivostjo življenja. Ta izkušnja je v meni prebudila občutek za ranljivost, potrebe in dostojanstvo
+              človeka.
+            </p>
+            <p>
+              V življenju sem opravljala različne poklice, med drugim kot šivilja, slaščičarka in čistilka. Pridobila
+              sem delovne navade, potrpežljivost, odgovornost ter razumevanje ljudi. Pomembne so tudi moje izkušnje z
+              organizacijo in osebno asistenco ter certifikat s področja osebne rasti, ki mi pomagajo bolje razumeti
+              posameznika, njegove potrebe in življenjske okoliščine.
+            </p>
+            <p>
+              Verjamem, da starejši potrebujejo več kot pomoč pri vsakodnevnih opravilih. Potrebujejo topel človeški
+              stik, občutek varnosti, spoštovanje in nekoga, ki si vzame čas ter jih resnično posluša.
+            </p>
+            <p>
+              Moji ključni vrednoti sta sočutje in empatija. Vsakega človeka želim sprejeti z odprtim srcem, spoštovati
+              njegovo življenjsko zgodbo ter mu pomagati ohranjati dostojanstvo, samostojnost in občutek lastne
+              vrednosti.
+            </p>
+            <p>
+              Svoje delo opravljam s srcem, iskrenostjo in predanostjo. Verjamem, da lahko prijazna beseda, nasmeh ali
+              majhna pozornost polepšajo dan in človeku sporočijo, da ni sam.
+            </p>
+            <p>
+              Moje poslanstvo je starejšim ustvarjati občutek bližine, zaupanja in topline ter jim stati ob strani s
+              spoštovanjem, potrpežljivostjo in odprtim srcem.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         CONTACT SECTION
+         ========================================================= -->
+    <section class="contact section" id="kontakt">
+      <div class="container contact-inner">
+
+        <!-- ---------- Contact details (left) ---------- -->
+        <div class="contact-details">
+          <h2 class="section-title">Kontakt</h2>
+          <p class="contact-intro">
+            Pokličite ali mi pišite. Skupaj se dogovoriva, kakšna pomoč vam ali vašim bližnjim najbolj ustreza.
+          </p>
+
+          <ul class="contact-list">
+            <li class="contact-item">
+              <span class="contact-icon"><svg class="icon">
+                  <use href="#icon-phone"></use>
+                </svg></span>
+              <div>
+                <p class="contact-label">Telefon · Jolanda</p>
+                <a href="tel:+38631348794" class="contact-value">031 348 794</a>
+              </div>
+            </li>
+            <li class="contact-item">
+              <span class="contact-icon"><svg class="icon">
+                  <use href="#icon-mail"></use>
+                </svg></span>
+              <div>
+                <p class="contact-label">E-pošta</p>
+                <a href="mailto:harmonijadoma@outlook.com" class="contact-value">harmonijadoma@outlook.com</a>
+              </div>
+            </li>
+            <li class="contact-item">
+              <span class="contact-icon"><svg class="icon">
+                  <use href="#icon-map-pin"></use>
+                </svg></span>
+              <div>
+                <p class="contact-label">Naslov</p>
+                <p class="contact-value">Štefan pri Trebnjem 2, 8210 Trebnje</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- ---------- Contact form (right) ----------
+             Sending is handled in js/main.js (see CONTACT FORM section there) -->
+        <div class="contact-form-card">
+          <h3 class="form-title">Pošljite sporočilo</h3>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="form-name" class="form-label">Ime in priimek</label>
+              <input type="text" id="form-name" name="ime" class="form-input" autocomplete="name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="form-contact" class="form-label">Telefon ali e-pošta</label>
+              <input type="text" id="form-contact" name="kontakt" class="form-input" autocomplete="email" required>
+            </div>
+
+            <div class="form-group">
+              <label for="form-message" class="form-label">Kako vam lahko pomagam?</label>
+              <textarea id="form-message" name="sporocilo" class="form-input form-textarea" required></textarea>
+            </div>
+
+            <!-- Spam trap: hidden from people, bots fill it in -->
+            <input type="text" name="_honey" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <button type="submit" class="button button-primary form-submit">Pošlji sporočilo</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =========================================================
+       FOOTER SECTION
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <!-- ---------- Brand column ---------- -->
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <!-- LOGO PLACEHOLDER (footer) – replace with:
+                 <img src="images/logo.png" alt="" class="logo-image"> -->
+            <span class="logo-placeholder logo-placeholder-footer">LOGO</span>
+            <span class="footer-logo-name">Butična pomoč na domu</span>
+          </div>
+          <p class="footer-description">
+            Zanesljivo, diskretno in s srcem. Ker si vsak dom zasluži nežno skrb.
+          </p>
+        </div>
+
+        <!-- ---------- Pages column ---------- -->
+        <div class="footer-column">
+          <h4 class="footer-heading">Strani</h4>
+          <ul class="footer-links">
+            <li><a href="#storitve" class="footer-link">Storitve</a></li>
+            <li><a href="#cenik" class="footer-link">Cenik</a></li>
+            <li><a href="#o-meni" class="footer-link">O meni</a></li>
+            <li><a href="#kontakt" class="footer-link">Kontakt</a></li>
+          </ul>
+        </div>
+
+        <!-- ---------- Services column ---------- -->
+        <div class="footer-column">
+          <h4 class="footer-heading">Storitve</h4>
+          <ul class="footer-links">
+            <li><a href="#storitve" class="footer-link">Čiščenje in pospravljanje</a></li>
+            <li><a href="#storitve" class="footer-link">Nakupi in spremstvo</a></li>
+            <li><a href="#storitve" class="footer-link">Druženje in podpora</a></li>
+          </ul>
+        </div>
+
+        <!-- ---------- Contact column ---------- -->
+        <div class="footer-column">
+          <h4 class="footer-heading">Kontakt</h4>
+          <ul class="footer-links">
+            <li><a href="tel:+38631348794" class="footer-link">031 348 794 (Jolanda)</a></li>
+            <li><a href="mailto:harmonijadoma@outlook.com" class="footer-link">harmonijadoma@outlook.com</a></li>
+            <li class="footer-address">Štefan pri Trebnjem 2<br>8210 Trebnje</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- ---------- Bottom bar ---------- -->
+      <div class="footer-bottom">
+        <p>© <span id="current-year">2026</span> Butična pomoč na domu. Vse pravice pridržane.</p>
+        <p>Z ljubeznijo v vsak dom.</p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
