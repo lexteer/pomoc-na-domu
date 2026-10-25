@@ -479,17 +479,18 @@ img {
 .features-list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  align-items: center;           /* items of different heights stay vertically centred in the row */
   gap: 24px;
 }
 
 .feature-item {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 14px;
 }
 
 .feature-icon {
-  margin-top: 2px;
+  flex-shrink: 0;
   font-size: 22px;
   color: var(--feature_icon_color);
 }
