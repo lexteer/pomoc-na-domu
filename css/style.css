@@ -4,7 +4,7 @@
    Contents
    1.  Variables (colors, fonts, sizes)
    2.  Base / reset
-   3.  Shared components (container, buttons, icons, placeholders)
+   3.  Shared components (container, buttons, icons, eyebrow)
    4.  Header section
    5.  Hero section
    6.  Features strip section
@@ -21,34 +21,42 @@
    Change any color here and it updates everywhere on the page.
    ============================================================= */
 :root {
-  /* ---------- Brand colors ---------- */
-  --primary_color: #8b2445;              /* burgundy: buttons, prices, accents */
-  --primary_color_hover: #721a37;
-  --accent_gold: #c39a5b;                /* gold icons, logo placeholder */
+  /* ---------- Rose palette (one hue family, light -> dark) ---------- */
+  --rose_50:  #fdf6f7;
+  --rose_100: #fbeff2;                    /* soft section backgrounds */
+  --rose_200: #f6e1e7;                    /* icon circles, chips */
+  --rose_300: #ecc6d1;                    /* borders, decorative frame */
+  --rose_400: #d996aa;                    /* light accents on dark footer */
+  --rose_600: #a63d5f;                    /* main brand color: buttons, prices, links */
+  --rose_700: #8a2f4e;                    /* hover */
+  --plum_900: #3d1f2c;                    /* footer background */
+
+  --primary_color: var(--rose_600);
+  --primary_color_hover: var(--rose_700);
 
   /* ---------- Page & section backgrounds ---------- */
-  --page_background: #fbf6f3;
-  --header_background: #fbf6f3;
-  --header_border: #efe3de;
-  --mobile_menu_background: #fbf6f3;
-  --features_strip_background: #f6ece8;
-  --features_strip_border: #eddcd6;
-  --info_box_background: #f6ebe7;
-  --about_section_background: #f5e7e4;
+  --page_background: #fffaf9;
+  --header_background: #fffaf9;
+  --header_border: #f1e2e6;
+  --mobile_menu_background: #fffaf9;
+  --hero_background: var(--rose_100);
+  --info_box_background: var(--rose_100);
+  --about_section_background: var(--rose_100);
 
   /* ---------- Text colors ---------- */
-  --heading_text: #2b2023;
-  --body_text: #4b3f43;
-  --muted_text: #7d6e72;
-  --nav_link_text: #2b2023;
+  --heading_text: #3b1f2b;
+  --body_text: #5b4650;
+  --muted_text: #7a6570;
+  --nav_link_text: var(--heading_text);
   --nav_link_hover: var(--primary_color);
   --hero_title_accent_text: var(--primary_color);
+  --eyebrow_text: var(--primary_color);
 
   /* ---------- Logo ---------- */
   --logo_name_text: var(--primary_color);
-  --logo_tagline_text: #8d7f83;
-  --logo_placeholder_border: var(--accent_gold);
-  --logo_placeholder_text: var(--accent_gold);
+  --logo_tagline_text: var(--muted_text);
+  --logo_placeholder_border: var(--rose_300);
+  --logo_placeholder_text: var(--primary_color);
 
   /* ---------- Buttons ---------- */
   --button_primary_background: var(--primary_color);
@@ -56,67 +64,73 @@
   --button_primary_text: #ffffff;
   --button_outline_background: transparent;
   --button_outline_background_hover: #ffffff;
-  --button_outline_border: #e3cfd0;
+  --button_outline_border: var(--rose_300);
   --button_outline_border_hover: var(--primary_color);
   --button_outline_text: var(--heading_text);
   --focus_outline: var(--primary_color);
 
-  /* ---------- Cards (services, form) ---------- */
+  /* ---------- Cards (features, services, form) ---------- */
   --card_background: #ffffff;
-  --card_border: #f0e1dd;
-  --card_divider: #efe2de;
-  --card_shadow_hover: rgba(139, 36, 69, 0.08);
-  --icon_circle_background: #f8e4e4;
+  --card_border: #f1e2e6;
+  --card_divider: #f1e2e6;
+  --card_shadow: 0 1px 2px rgba(59, 31, 43, 0.04), 0 8px 24px rgba(59, 31, 43, 0.05);
+  --card_shadow_hover: 0 16px 36px rgba(166, 61, 95, 0.12);
+  --icon_circle_background: var(--rose_200);
   --icon_circle_color: var(--primary_color);
   --price_color: var(--primary_color);
   --price_unit_text: var(--muted_text);
 
-  /* ---------- Small icons (features strip, info box) ---------- */
-  --feature_icon_color: var(--accent_gold);
-  --info_icon_color: var(--accent_gold);
+  /* ---------- Small icons (info box) ---------- */
+  --info_icon_color: var(--primary_color);
 
-  /* ---------- Image placeholders ---------- */
-  --hero_image_placeholder_background: #efdbd8;
-  --about_image_placeholder_background: #ebd3d0;
-  --image_placeholder_text: #9a7c80;
+  /* ---------- Photo ---------- */
+  --photo_frame: var(--rose_300);         /* soft block behind the hero photo */
 
   /* ---------- About section ---------- */
-  --about_divider: #e6d0cc;
+  --quote_border: var(--rose_400);
+  --value_chip_background: #ffffff;
+  --value_chip_border: var(--rose_300);
+  --value_chip_text: var(--primary_color);
 
   /* ---------- Contact section ---------- */
-  --contact_divider: #eaddd9;
+  --contact_divider: #f1e2e6;
   --contact_value_hover: var(--primary_color);
 
   /* ---------- Form ---------- */
   --input_background: #ffffff;
-  --input_border: #e6d3d4;
+  --input_border: #ead7dc;
   --input_border_focus: var(--primary_color);
-  --input_focus_ring: rgba(139, 36, 69, 0.12);
+  --input_focus_ring: rgba(166, 61, 95, 0.14);
   --input_text: var(--heading_text);
   --form_label_text: var(--heading_text);
   --form_success_text: #2f6b45;
-  --form_error_text: #a3243a;
+  --form_error_text: #b3261e;
 
   /* ---------- Footer ---------- */
-  --footer_background: #8b2445;
-  --footer_text: #f3dfe5;
+  --footer_background: var(--plum_900);
+  --footer_text: #e9d6dd;
   --footer_logo_text: #ffffff;
-  --footer_heading: #e2bd86;
+  --footer_heading: var(--rose_400);
   --footer_link_hover: #ffffff;
-  --footer_divider: rgba(255, 255, 255, 0.18);
-  --footer_logo_placeholder_border: #e2bd86;
+  --footer_divider: rgba(255, 255, 255, 0.14);
+  --footer_logo_placeholder_border: var(--rose_400);
 
   /* ---------- Fonts ---------- */
   --font_heading: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font_body: "Jost", "Helvetica Neue", Arial, sans-serif;
 
-  /* ---------- Sizes & spacing ---------- */
+  /* ---------- Sizes & spacing ----------
+     Every big section uses --section_spacing top & bottom.
+     The hero + features strip share one background and use --hero_spacing
+     for: space above the hero, hero -> strip, and below the strip. */
   --container_width: 1200px;
   --container_padding: 24px;
   --header_height: 76px;
-  --section_spacing: 112px;      /* top/bottom padding of big sections */
+  --section_spacing: 112px;
+  --hero_spacing: 80px;
+  --section_header_spacing: 56px;   /* section title -> content */
   --radius_small: 10px;
-  --radius_card: 14px;
+  --radius_card: 16px;
   --radius_large: 24px;
   --radius_pill: 999px;
 }
@@ -269,40 +283,27 @@ img {
   border-color: var(--button_outline_border_hover);
 }
 
-/* ---------- Image placeholders (hero photo, portrait) ---------- */
-.image-placeholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  text-align: center;
-  color: var(--image_placeholder_text);
-}
-
-.image-placeholder-icon {
-  font-size: 30px;
-  margin-bottom: 6px;
-}
-
-.image-placeholder-label {
+/* ---------- Small label above section titles ---------- */
+.eyebrow {
+  margin-bottom: 14px;
   font-size: 12px;
+  font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
+  color: var(--eyebrow_text);
 }
 
-.image-placeholder-caption {
-  font-size: 13px;
-}
-
-/* Real photos fill their frame nicely */
-.hero-image img,
-.about-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+/* ---------- Icon in a soft circle (features, services, contact) ---------- */
+.feature-icon,
+.service-icon,
+.contact-icon,
+.hero-badge-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--icon_circle_background);
+  color: var(--icon_circle_color);
 }
 
 
@@ -420,13 +421,14 @@ img {
    5. HERO SECTION
    ============================================================= */
 .hero {
-  padding-block: 88px 96px;
+  padding-top: var(--hero_spacing);
+  background-color: var(--hero_background);
 }
 
 .hero-inner {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 64px;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 72px;
   align-items: center;
 }
 
@@ -456,43 +458,108 @@ img {
   margin-top: 36px;
 }
 
-.hero-image {
+/* ---------- Photo with offset frame + name badge ---------- */
+.hero-media {
+  position: relative;
+  isolation: isolate;               /* keeps the frame (z-index: -1) inside this block */
   justify-self: center;
-  width: 100%;
-  max-width: 440px;
+  width: calc(100% - 24px);         /* leaves room for the frame offset */
+  max-width: 400px;
+  margin: 0 24px 24px 0;
+}
+
+.hero-media::before {               /* soft rose block peeking out behind the photo */
+  content: "";
+  position: absolute;
+  inset: 24px -24px -24px 24px;
+  z-index: -1;
+  border-radius: var(--radius_large);
+  background-color: var(--photo_frame);
+}
+
+.hero-image {
   aspect-ratio: 4 / 5;
   border-radius: var(--radius_large);
-  background-color: var(--hero_image_placeholder_background);
   overflow: hidden;
+  box-shadow: 0 24px 48px rgba(59, 31, 43, 0.14);
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;         /* keeps the face in frame */
+}
+
+.hero-badge {
+  position: absolute;
+  left: -36px;
+  bottom: 36px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 22px 12px 12px;
+  background-color: var(--card_background);
+  border-radius: var(--radius_card);
+  box-shadow: 0 12px 32px rgba(59, 31, 43, 0.12);
+}
+
+.hero-badge-icon {
+  width: 42px;
+  height: 42px;
+  font-size: 18px;
+}
+
+.hero-badge-name {
+  display: block;
+  font-family: var(--font_heading);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--heading_text);
+}
+
+.hero-badge-role {
+  display: block;
+  font-size: 13px;
+  color: var(--muted_text);
 }
 
 
 /* =============================================================
    6. FEATURES STRIP SECTION
+   Sits on the hero background as one white card.
    ============================================================= */
 .features-strip {
-  padding-block: 32px;
-  background-color: var(--features_strip_background);
-  border-block: 1px solid var(--features_strip_border);
+  padding-block: var(--hero_spacing);
+  background-color: var(--hero_background);
 }
 
 .features-list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  align-items: center;           /* items of different heights stay vertically centred in the row */
-  gap: 24px;
+  padding-block: 32px;
+  background-color: var(--card_background);
+  border: 1px solid var(--card_border);
+  border-radius: var(--radius_large);
+  box-shadow: var(--card_shadow);
 }
 
 .feature-item {
   display: flex;
-  align-items: center;
-  gap: 14px;
+  align-items: flex-start;
+  gap: 16px;
+  padding-inline: 28px;
+}
+
+.feature-item + .feature-item {
+  border-left: 1px solid var(--card_divider);
 }
 
 .feature-icon {
-  flex-shrink: 0;
-  font-size: 22px;
-  color: var(--feature_icon_color);
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
 }
 
 .feature-title {
@@ -503,7 +570,9 @@ img {
 }
 
 .feature-text {
+  margin-top: 4px;
   font-size: 14px;
+  line-height: 1.55;
   color: var(--muted_text);
 }
 
@@ -512,7 +581,7 @@ img {
    7. SERVICES & PRICES SECTION
    ============================================================= */
 .section-header {
-  margin-bottom: 52px;
+  margin-bottom: var(--section_header_spacing);
   text-align: center;
 }
 
@@ -548,7 +617,7 @@ img {
 }
 
 .service-card:hover {
-  box-shadow: 0 14px 32px var(--card_shadow_hover);
+  box-shadow: var(--card_shadow_hover);
 }
 
 .service-icon {
@@ -600,7 +669,7 @@ img {
 
 /* ---------- Additional info box ---------- */
 .info-box {
-  margin-top: 64px;
+  margin-top: var(--section_header_spacing);
   padding: 36px 48px;
   background-color: var(--info_box_background);
   border-radius: var(--radius_card);
@@ -653,27 +722,86 @@ img {
 
 .about-inner {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 72px;
-  align-items: center;
+  grid-template-columns: 5fr 7fr;
+  gap: 88px;
+  align-items: start;
 }
 
-.about-image {
-  justify-self: center;
-  width: 100%;
-  max-width: 420px;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius_large);
-  background-color: var(--about_image_placeholder_background);
-  overflow: hidden;
+.about-intro {
+  position: sticky;                 /* stays in view while the story scrolls (desktop only) */
+  top: calc(var(--header_height) + 40px);
+}
+
+.about-quote {
+  margin: 32px 0 0;
+  padding-left: 24px;
+  border-left: 2px solid var(--quote_border);
+  font-family: var(--font_heading);
+  font-size: clamp(1.5rem, 2.2vw, 1.75rem);
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--heading_text);
+}
+
+.about-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.about-values li {
+  padding: 8px 18px;
+  background-color: var(--value_chip_background);
+  border: 1px solid var(--value_chip_border);
+  border-radius: var(--radius_pill);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--value_chip_text);
+}
+
+.about-signature {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.about-avatar {
+  width: 64px;
+  height: 64px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  box-shadow: 0 6px 16px rgba(59, 31, 43, 0.12);
+}
+
+.about-signature-name {
+  font-family: var(--font_heading);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--heading_text);
+}
+
+.about-signature-role {
+  font-size: 13px;
+  color: var(--muted_text);
 }
 
 .about-text {
-  margin-top: 28px;
+  max-width: 62ch;
 }
 
 .about-text p {
   line-height: 1.8;
+}
+
+.about-text p:first-child {      /* lead paragraph */
+  font-size: 19px;
+  line-height: 1.7;
+  color: var(--heading_text);
 }
 
 .about-text p + p {
@@ -694,7 +822,7 @@ img {
 /* ---------- Contact details (left) ---------- */
 .contact-intro {
   max-width: 460px;
-  margin-top: 20px;
+  margin-top: 24px;
 }
 
 .contact-list {
@@ -746,7 +874,8 @@ a.contact-value:hover {
   padding: 44px;
   background-color: var(--card_background);
   border: 1px solid var(--card_border);
-  border-radius: 20px;
+  border-radius: var(--radius_large);
+  box-shadow: var(--card_shadow);
 }
 
 .form-title {
@@ -908,12 +1037,27 @@ a.contact-value:hover {
   .service-card-wide:last-child { grid-column: span 1; }
   .service-card-wide:first-child { grid-column: 1 / -1; }
   .info-list     { grid-template-columns: repeat(3, 1fr); }
+
+  /* Features: 2 x 2 grid inside the card */
+  .features-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 32px;
+    padding: 32px;
+  }
+
+  .feature-item { padding-inline: 0; }
+  .feature-item + .feature-item { border-left: 0; }
+
+  .hero-inner  { gap: 56px; }
+  .about-inner { gap: 64px; }
 }
 
 /* ---------- Tablets ---------- */
 @media (max-width: 900px) {
   :root {
-    --section_spacing: 80px;
+    --section_spacing: 88px;
+    --hero_spacing: 56px;
+    --section_header_spacing: 44px;
     --header_height: 68px;
   }
 
@@ -957,18 +1101,24 @@ a.contact-value:hover {
   }
 
   /* Two-column sections stack */
-  .hero {
-    padding-block: 56px 72px;
-  }
-
   .hero-inner,
   .about-inner,
   .contact-inner {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 56px;
   }
 
-  .features-list { grid-template-columns: repeat(2, 1fr); }
+  .hero-media {
+    max-width: 380px;
+  }
+
+  .about-intro {
+    position: static;
+  }
+
+  .about-text {
+    max-width: none;
+  }
 
   .footer-grid {
     grid-template-columns: 1fr 1fr;
@@ -980,17 +1130,49 @@ a.contact-value:hover {
 @media (max-width: 640px) {
   :root {
     --container_padding: 20px;
-    --section_spacing: 64px;
+    --section_spacing: 72px;
+    --hero_spacing: 40px;
+    --section_header_spacing: 36px;
   }
 
   .logo-name { font-size: 19px; }
+
+  .hero-text { font-size: 16px; }
 
   .hero-buttons .button {
     flex: 1 1 auto;
   }
 
-  .services-grid,
+  .hero-inner { gap: 48px; }
+
+  /* Smaller frame offset so nothing pokes past the screen edge */
+  .hero-media {
+    width: calc(100% - 16px);
+    max-width: 340px;
+    margin: 0 16px 16px 0;
+  }
+
+  .hero-media::before { inset: 16px -16px -16px 16px; }
+
+  .hero-badge {
+    left: 12px;
+    bottom: 24px;
+    padding: 10px 18px 10px 10px;
+  }
+
+  .hero-badge-icon { width: 36px; height: 36px; font-size: 16px; }
+  .hero-badge-name { font-size: 19px; }
+
   .features-list {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 8px 24px;
+  }
+
+  .feature-item { padding-block: 20px; }
+  .feature-item + .feature-item { border-top: 1px solid var(--card_divider); }
+
+  .services-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1001,11 +1183,21 @@ a.contact-value:hover {
   }
 
   .info-box {
-    margin-top: 48px;
     padding: 28px 24px;
   }
 
   .info-list { grid-template-columns: 1fr 1fr; }
+
+  .about-inner { gap: 40px; }
+
+  .about-quote {
+    margin-top: 24px;
+    padding-left: 20px;
+  }
+
+  .about-values { margin-top: 24px; }
+  .about-signature { margin-top: 32px; }
+  .about-text p:first-child { font-size: 18px; }
 
   .contact-form-card {
     padding: 28px 22px 32px;

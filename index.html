@@ -38,9 +38,8 @@
       <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
       <circle cx="12" cy="10" r="3" />
     </symbol>
-    <symbol id="icon-camera" viewBox="0 0 24 24">
-      <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
-      <circle cx="12" cy="13" r="3" />
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
     </symbol>
     <symbol id="icon-clock" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="10" />
@@ -189,6 +188,7 @@
       <div class="container hero-inner">
 
         <div class="hero-content">
+          <p class="eyebrow">Pomoč na domu · Trebnje</p>
           <h1 class="hero-title">
             Skrb na domu, <em class="hero-title-accent">z eleganco in srcem.</em>
           </h1>
@@ -203,18 +203,23 @@
           </div>
         </div>
 
-        <!-- HERO IMAGE PLACEHOLDER
-             Replace the .image-placeholder div with:
-             <img src="images/hero.jpg" alt="Jolanda pri delu"> -->
-        <div class="hero-image">
-          <div class="image-placeholder">
-            <svg class="icon image-placeholder-icon">
-              <use href="#icon-camera"></use>
-            </svg>
-            <span class="image-placeholder-label">Fotografija</span>
-            <span class="image-placeholder-caption">Jolanda pri delu</span>
+        <!-- HERO PHOTO
+             The decorative frame behind the photo comes from .hero-media::before (CSS). -->
+        <figure class="hero-media">
+          <div class="hero-image">
+            <img src="images/jolanda.jpg" alt="Jolanda, vaša pomočnica na domu" width="900" height="1296"
+              fetchpriority="high">
           </div>
-        </div>
+          <figcaption class="hero-badge">
+            <span class="hero-badge-icon"><svg class="icon">
+                <use href="#icon-heart"></use>
+              </svg></span>
+            <span>
+              <span class="hero-badge-name">Jolanda</span>
+              <span class="hero-badge-role">Vaša pomočnica na domu</span>
+            </span>
+          </figcaption>
+        </figure>
 
       </div>
     </section>
@@ -228,9 +233,9 @@
         <ul class="features-list">
 
           <li class="feature-item">
-            <svg class="icon feature-icon">
-              <use href="#icon-clock"></use>
-            </svg>
+            <span class="feature-icon"><svg class="icon">
+                <use href="#icon-clock"></use>
+              </svg></span>
             <div>
               <h3 class="feature-title">Fleksibilen urnik</h3>
               <p class="feature-text">Pridem takrat, ko me potrebujete.</p>
@@ -238,9 +243,9 @@
           </li>
 
           <li class="feature-item">
-            <svg class="icon feature-icon">
-              <use href="#icon-user"></use>
-            </svg>
+            <span class="feature-icon"><svg class="icon">
+                <use href="#icon-user"></use>
+              </svg></span>
             <div>
               <h3 class="feature-title">Individualen pristop</h3>
               <p class="feature-text">Pomoč po vaši meri, brez šablon.</p>
@@ -248,9 +253,9 @@
           </li>
 
           <li class="feature-item">
-            <svg class="icon feature-icon">
-              <use href="#icon-lock"></use>
-            </svg>
+            <span class="feature-icon"><svg class="icon">
+                <use href="#icon-lock"></use>
+              </svg></span>
             <div>
               <h3 class="feature-title">Diskretno in spoštljivo</h3>
               <p class="feature-text">Vaš dom in zasebnost sta na prvem mestu.</p>
@@ -258,9 +263,9 @@
           </li>
 
           <li class="feature-item">
-            <svg class="icon feature-icon">
-              <use href="#icon-shield-check"></use>
-            </svg>
+            <span class="feature-icon"><svg class="icon">
+                <use href="#icon-shield-check"></use>
+              </svg></span>
             <div>
               <h3 class="feature-title">Zanesljivost</h3>
               <p class="feature-text">Vedno ista oseba, ki jo poznate.</p>
@@ -279,6 +284,7 @@
       <div class="container">
 
         <header class="section-header">
+          <p class="eyebrow">Kaj ponujam</p>
           <h2 class="section-title">Storitve in cene</h2>
           <p class="section-subtitle">Čistila in osnovna oprema so vključeni v ceno. Minimalni obračun sta 2 uri.</p>
         </header>
@@ -421,21 +427,33 @@
     <section class="about section" id="o-meni">
       <div class="container about-inner">
 
-        <!-- PORTRAIT PLACEHOLDER
-             Replace the .image-placeholder div with:
-             <img src="images/portret.jpg" alt="Jolanda"> -->
-        <div class="about-image">
-          <div class="image-placeholder">
-            <svg class="icon image-placeholder-icon">
-              <use href="#icon-user"></use>
-            </svg>
-            <span class="image-placeholder-label">Portret</span>
-            <span class="image-placeholder-caption">Jolanda</span>
+        <!-- Left column: title, quote, values and signature (sticks while scrolling on desktop) -->
+        <div class="about-intro">
+          <p class="eyebrow">Spoznajmo se</p>
+          <h2 class="section-title">O meni</h2>
+
+          <blockquote class="about-quote">
+            <p>Prijazna beseda, nasmeh ali majhna pozornost lahko polepšajo dan in človeku sporočijo, da ni sam.</p>
+          </blockquote>
+
+          <ul class="about-values" aria-label="Moje vrednote">
+            <li>Sočutje</li>
+            <li>Empatija</li>
+            <li>Spoštovanje</li>
+            <li>Potrpežljivost</li>
+          </ul>
+
+          <div class="about-signature">
+            <img src="images/jolanda.jpg" alt="" class="about-avatar" width="64" height="64" loading="lazy">
+            <div>
+              <p class="about-signature-name">Jolanda</p>
+              <p class="about-signature-role">Butična pomoč na domu</p>
+            </div>
           </div>
         </div>
 
+        <!-- Right column: story -->
         <div class="about-content">
-          <h2 class="section-title">O meni</h2>
           <div class="about-text">
             <p>
               Skrb za starejše me spremlja že od desetega leta, ko sem se ob slovesu od dedka prvič globlje srečala z
@@ -480,6 +498,7 @@
 
         <!-- ---------- Contact details (left) ---------- -->
         <div class="contact-details">
+          <p class="eyebrow">Stopite v stik</p>
           <h2 class="section-title">Kontakt</h2>
           <p class="contact-intro">
             Pokličite ali mi pišite. Skupaj se dogovoriva, kakšna pomoč vam ali vašim bližnjim najbolj ustreza.
