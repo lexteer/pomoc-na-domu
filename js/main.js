@@ -14,32 +14,34 @@
    ============================================================= */
 
 /*
-  The contact form is sent through FormSubmit (https://formsubmit.co),
-  a free service that forwards form submissions to an e-mail address.
-  GitHub Pages can't send e-mails by itself, so a service like this is needed.
+  The contact form is sent through Web3Forms (https://web3forms.com),
+  a free service (250 messages/month) that forwards form submissions
+  to an e-mail address. GitHub Pages can't send e-mails by itself,
+  so a service like this is needed.
 
-  FORM_RECIPIENT is the inbox that receives the messages. Two ways to fill it in:
+  FORM_ACCESS_KEY decides which inbox receives the messages. Get one at
+  web3forms.com: enter the e-mail address → "Create Access Key" → the key
+  arrives by e-mail. The key is safe to have in public code: it does not
+  reveal the e-mail address.
 
-  1. Before activation: the e-mail address, Base64-encoded, so it doesn't
-     appear as plain text in the page source (keeps simple spam scrapers away).
-     Encode a new address in the browser console with:  btoa("name@example.com")
-     and put it here with the "b64:" prefix.
-
-  2. After activation (recommended): FormSubmit e-mails you a random alias
-     (e.g. "a1b2c3d4e5f6...") – put it here WITHOUT the "b64:" prefix.
-     The real address is then not in the page at all.
-
-  Currently: test inbox (switch to the client's address before launch).
+  Currently: test inbox (replace with the client's key before launch).
 */
-const FORM_RECIPIENT = "b64:cGVuZWFsZWtzYW5kZXJAZ21haWwuY29t";
+const FORM_ACCESS_KEY = "6a84e58d-15e2-4ad4-a166-1591c49f3dac";
 
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/" +
-  (FORM_RECIPIENT.startsWith("b64:") ? atob(FORM_RECIPIENT.slice(4)) : FORM_RECIPIENT);
+const FORM_ENDPOINT = "https://api.web3forms.com/submit";
+
+const FORM_SENDER_NAME = "Spletna stran – Harmonija doma";
+
+/* After this many seconds the visitor sees FORM_MESSAGES.slow;
+   after FORM_TIMEOUT_SECONDS the attempt is abandoned and shows the error */
+const FORM_SLOW_SECONDS = 8;
+const FORM_TIMEOUT_SECONDS = 30;
 
 const FORM_EMAIL_SUBJECT = "Novo sporočilo s spletne strani";
 
 const FORM_MESSAGES = {
   sending: "Pošiljam sporočilo …",
+  slow:    "Pošiljanje traja malo dlje, prosimo počakajte …",
   success: "Hvala! Sporočilo je poslano. Odgovorim vam v najkrajšem možnem času.",
   error:   "Sporočila ni bilo mogoče poslati. Pokličite na 031 348 794 ali pišite na harmonijadoma@outlook.com.",
   invalid: "Prosimo, izpolnite vsa polja."
@@ -124,21 +126,26 @@ contactForm.addEventListener("submit", async (event) => {
   }
 
   const formData = {
-    "Ime in priimek":     contactForm.elements["ime"].value.trim(),
+    access_key: FORM_ACCESS_KEY,
+    subject:    FORM_EMAIL_SUBJECT,
+    from_name:  FORM_SENDER_NAME,
+    "Ime in priimek":      contactForm.elements["ime"].value.trim(),
     "Telefon ali e-pošta": contactForm.elements["kontakt"].value.trim(),
-    "Sporočilo":          contactForm.elements["sporocilo"].value.trim(),
-    _subject:  FORM_EMAIL_SUBJECT,
-    _template: "table"
+    "Sporočilo":           contactForm.elements["sporocilo"].value.trim()
   };
 
   /* If the visitor left an e-mail address, "Reply" in your inbox goes straight to them */
   const contactValue = formData["Telefon ali e-pošta"];
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactValue)) {
-    formData._replyto = contactValue;
+    formData.replyto = contactValue;
   }
 
   formSubmitButton.disabled = true;
   showFormStatus(FORM_MESSAGES.sending);
+
+  const slowTimer = setTimeout(() => showFormStatus(FORM_MESSAGES.slow), FORM_SLOW_SECONDS * 1000);
+  const abort = new AbortController();
+  const abortTimer = setTimeout(() => abort.abort(), FORM_TIMEOUT_SECONDS * 1000);
 
   try {
     const response = await fetch(FORM_ENDPOINT, {
@@ -147,13 +154,13 @@ contactForm.addEventListener("submit", async (event) => {
         "Content-Type": "application/json",
         "Accept": "application/json"
       },
-      body: JSON.stringify(formData)
+      body: JSON.stringify(formData),
+      signal: abort.signal
     });
 
     const result = await response.json();
 
-    /* FormSubmit returns success as the string "true" or "false" */
-    if (!response.ok || String(result.success) !== "true") {
+    if (!response.ok || result.success !== true) {
       throw new Error(result.message || "Form request failed");
     }
 
@@ -163,6 +170,8 @@ contactForm.addEventListener("submit", async (event) => {
     console.error("Contact form error:", error);
     showFormStatus(FORM_MESSAGES.error, "error");
   } finally {
+    clearTimeout(slowTimer);
+    clearTimeout(abortTimer);
     formSubmitButton.disabled = false;
   }
 });
