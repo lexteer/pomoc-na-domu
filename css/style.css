@@ -917,6 +917,7 @@ a.contact-value:hover {
 
 .form-textarea {
   min-height: 170px;
+  max-height: 420px;                 /* stops the box from being dragged endlessly tall */
   resize: vertical;
 }
 
