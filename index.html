@@ -15,6 +15,9 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@400;500;600&display=swap"
     rel="stylesheet">
 
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -141,11 +144,8 @@
     <div class="container header-inner">
 
       <a href="#domov" class="logo" aria-label="Butična pomoč na domu – na vrh strani">
-        <!-- LOGO PLACEHOLDER
-             When you have the PNG, replace the <span> below with:
-             <img src="images/logo.png" alt="" class="logo-image">
-             (If your PNG already contains the text, also delete .logo-text) -->
-        <span class="logo-placeholder">LOGO</span>
+        <!-- Logo mark (hands + lotus) cut from the full logo; the name stays as live text -->
+        <img src="images/logo.png" alt="" class="logo-image" width="203" height="180">
         <span class="logo-text">
           <span class="logo-name">Butična pomoč na domu</span>
           <span class="logo-tagline">z eleganco</span>
@@ -427,11 +427,31 @@
     <section class="about section" id="o-meni">
       <div class="container about-inner">
 
-        <!-- Left column: title, quote, values and signature (sticks while scrolling on desktop) -->
+        <!-- Left column: title + photo (sticks while scrolling on desktop) -->
         <div class="about-intro">
           <p class="eyebrow">Spoznajmo se</p>
           <h2 class="section-title">O meni</h2>
 
+          <!-- The decorative frame behind the photo comes from .about-media::before (CSS). -->
+          <figure class="about-media">
+            <div class="about-image">
+              <img src="images/jolanda-o-meni.jpg" alt="Jolanda pred steno s poslikavo morske obale" width="760"
+                height="950" loading="lazy">
+            </div>
+            <figcaption class="hero-badge about-badge">
+              <span class="hero-badge-icon"><svg class="icon">
+                  <use href="#icon-heart"></use>
+                </svg></span>
+              <span>
+                <span class="hero-badge-name">Jolanda</span>
+                <span class="hero-badge-role">Butična pomoč na domu</span>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Right column: quote, values and story -->
+        <div class="about-content">
           <blockquote class="about-quote">
             <p>Prijazna beseda, nasmeh ali majhna pozornost lahko polepšajo dan in človeku sporočijo, da ni sam.</p>
           </blockquote>
@@ -443,17 +463,6 @@
             <li>Potrpežljivost</li>
           </ul>
 
-          <div class="about-signature">
-            <img src="images/jolanda.jpg" alt="" class="about-avatar" width="64" height="64" loading="lazy">
-            <div>
-              <p class="about-signature-name">Jolanda</p>
-              <p class="about-signature-role">Butična pomoč na domu</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right column: story -->
-        <div class="about-content">
           <div class="about-text">
             <p>
               Skrb za starejše me spremlja že od desetega leta, ko sem se ob slovesu od dedka prvič globlje srečala z
@@ -581,9 +590,9 @@
         <!-- ---------- Brand column ---------- -->
         <div class="footer-brand">
           <div class="footer-logo">
-            <!-- LOGO PLACEHOLDER (footer) – replace with:
-                 <img src="images/logo.png" alt="" class="logo-image"> -->
-            <span class="logo-placeholder logo-placeholder-footer">LOGO</span>
+            <!-- Cream medallion behind the mark, echoing the round original logo -->
+            <span class="footer-logo-badge"><img src="images/logo.png" alt="" class="footer-logo-image" width="203"
+                height="180" loading="lazy"></span>
             <span class="footer-logo-name">Butična pomoč na domu</span>
           </div>
           <p class="footer-description">

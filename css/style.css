@@ -55,8 +55,6 @@
   /* ---------- Logo ---------- */
   --logo_name_text: var(--primary_color);
   --logo_tagline_text: var(--muted_text);
-  --logo_placeholder_border: var(--rose_300);
-  --logo_placeholder_text: var(--primary_color);
 
   /* ---------- Buttons ---------- */
   --button_primary_background: var(--primary_color);
@@ -113,7 +111,8 @@
   --footer_heading: var(--rose_400);
   --footer_link_hover: #ffffff;
   --footer_divider: rgba(255, 255, 255, 0.14);
-  --footer_logo_placeholder_border: var(--rose_400);
+  --footer_logo_badge_background: #fef0db;  /* same cream as the original logo */
+  --footer_logo_badge_border: #c9a24a;      /* logo gold */
 
   /* ---------- Fonts ---------- */
   --font_heading: "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -332,20 +331,8 @@ img {
   gap: 12px;
 }
 
-.logo-placeholder {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 1px dashed var(--logo_placeholder_border);
-  border-radius: 8px;
-  font-size: 8px;
-  letter-spacing: 0.08em;
-  color: var(--logo_placeholder_text);
-}
-
 .logo-image {
-  height: 36px;
+  height: 50px;
   width: auto;
 }
 
@@ -732,8 +719,45 @@ img {
   top: calc(var(--header_height) + 40px);
 }
 
+/* Photo with a soft frame peeking out on the left (mirrors the hero, which peeks right) */
+.about-media {
+  position: relative;
+  isolation: isolate;               /* keeps the frame (z-index: -1) inside this block */
+  max-width: 380px;
+  margin: 36px 0 24px 24px;
+}
+
+.about-media::before {
+  content: "";
+  position: absolute;
+  inset: 24px 24px -24px -24px;
+  z-index: -1;
+  border-radius: var(--radius_large);
+  background-color: var(--photo_frame);
+}
+
+.about-image {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius_large);
+  overflow: hidden;
+  box-shadow: 0 24px 48px rgba(59, 31, 43, 0.14);
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;         /* keeps the face in frame */
+}
+
+.about-badge {                      /* reuses .hero-badge, but sits on the right edge */
+  left: auto;
+  right: -36px;
+  bottom: 32px;
+}
+
 .about-quote {
-  margin: 32px 0 0;
+  margin: 0;
   padding-left: 24px;
   border-left: 2px solid var(--quote_border);
   font-family: var(--font_heading);
@@ -760,38 +784,11 @@ img {
   color: var(--value_chip_text);
 }
 
-.about-signature {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: 40px;
-}
-
-.about-avatar {
-  width: 64px;
-  height: 64px;
-  border: 3px solid #ffffff;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: 50% 30%;
-  box-shadow: 0 6px 16px rgba(59, 31, 43, 0.12);
-}
-
-.about-signature-name {
-  font-family: var(--font_heading);
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.1;
-  color: var(--heading_text);
-}
-
-.about-signature-role {
-  font-size: 13px;
-  color: var(--muted_text);
-}
-
 .about-text {
   max-width: 62ch;
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--rose_300);
 }
 
 .about-text p {
@@ -966,9 +963,20 @@ a.contact-value:hover {
   gap: 12px;
 }
 
-.logo-placeholder-footer {
-  border-color: var(--footer_logo_placeholder_border);
-  color: var(--footer_logo_placeholder_border);
+.footer-logo-badge {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  background-color: var(--footer_logo_badge_background);
+  border: 2px solid var(--footer_logo_badge_border);
+  border-radius: 50%;
+}
+
+.footer-logo-image {
+  width: 44px;
+  height: auto;
 }
 
 .footer-logo-name {
@@ -1116,6 +1124,10 @@ a.contact-value:hover {
     position: static;
   }
 
+  .about-media {
+    max-width: 360px;
+  }
+
   .about-text {
     max-width: none;
   }
@@ -1124,6 +1136,11 @@ a.contact-value:hover {
     grid-template-columns: 1fr 1fr;
     gap: 40px;
   }
+}
+
+/* ---------- Short desktop screens: the photo column would not fit, so don't pin it ---------- */
+@media (min-width: 901px) and (max-height: 780px) {
+  .about-intro { position: static; }
 }
 
 /* ---------- Large phones ---------- */
@@ -1136,6 +1153,7 @@ a.contact-value:hover {
   }
 
   .logo-name { font-size: 19px; }
+  .logo-image { height: 44px; }
 
   .hero-text { font-size: 16px; }
 
@@ -1190,13 +1208,26 @@ a.contact-value:hover {
 
   .about-inner { gap: 40px; }
 
-  .about-quote {
-    margin-top: 24px;
-    padding-left: 20px;
-  }
+  .about-quote { padding-left: 20px; }
 
   .about-values { margin-top: 24px; }
-  .about-signature { margin-top: 32px; }
+  .about-text { margin-top: 32px; padding-top: 32px; }
+
+  /* Smaller frame offset so nothing pokes past the screen edge */
+  .about-media {
+    width: calc(100% - 16px);
+    max-width: 340px;
+    margin: 28px 0 16px 16px;
+  }
+
+  .about-media::before { inset: 16px 16px -16px -16px; }
+
+  .about-badge {
+    left: auto;
+    right: 12px;
+    bottom: 24px;
+    padding: 10px 18px 10px 10px;
+  }
   .about-text p:first-child { font-size: 18px; }
 
   .contact-form-card {
