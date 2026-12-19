@@ -577,20 +577,11 @@ img {
 }
 
 /* ---------- Service cards ---------- */
-/* 3-column layout on a 6-track grid: wide cards span 2 columns,
-   so the 7 cards fill three even rows (wide + 1, 3 normal, 1 + wide) */
+/* 3-column layout: the 6 cards fill two even rows */
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
-}
-
-.service-card {
-  grid-column: span 2;
-}
-
-.service-card-wide {
-  grid-column: span 4;
 }
 
 .service-card {
@@ -622,10 +613,6 @@ img {
 .service-title {
   font-size: 24px;
   line-height: 1.2;
-}
-
-.service-card-wide .service-description {
-  max-width: 52ch;
 }
 
 .service-description {
@@ -671,7 +658,7 @@ img {
 
 .info-list {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 24px;
 }
 
@@ -1040,12 +1027,9 @@ a.contact-value:hover {
 
 /* ---------- Small laptops ---------- */
 @media (max-width: 1100px) {
-  /* 2 columns: only the first card stays wide -> 1 + 3 even rows */
+  /* 2 columns: the 6 cards fill three even rows */
   .services-grid { grid-template-columns: repeat(2, 1fr); }
-  .service-card,
-  .service-card-wide:last-child { grid-column: span 1; }
-  .service-card-wide:first-child { grid-column: 1 / -1; }
-  .info-list     { grid-template-columns: repeat(3, 1fr); }
+  .info-list     { grid-template-columns: repeat(2, 1fr); }
 
   /* Features: 2 x 2 grid inside the card */
   .features-list {
@@ -1194,8 +1178,6 @@ a.contact-value:hover {
   .services-grid {
     grid-template-columns: 1fr;
   }
-
-  .services-grid .service-card { grid-column: auto; }
 
   .service-card {
     padding: 28px 24px 24px;
