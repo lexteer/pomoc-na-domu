@@ -18,12 +18,23 @@
   a free service that forwards form submissions to an e-mail address.
   GitHub Pages can't send e-mails by itself, so a service like this is needed.
 
-  After the form is activated, FormSubmit sends you a random alias
-  (e.g. "a1b2c3d4e5f6...") – put it here instead of the e-mail address
-  so the address isn't visible in the page source:
-  "https://formsubmit.co/ajax/a1b2c3d4e5f6..."
+  FORM_RECIPIENT is the inbox that receives the messages. Two ways to fill it in:
+
+  1. Before activation: the e-mail address, Base64-encoded, so it doesn't
+     appear as plain text in the page source (keeps simple spam scrapers away).
+     Encode a new address in the browser console with:  btoa("name@example.com")
+     and put it here with the "b64:" prefix.
+
+  2. After activation (recommended): FormSubmit e-mails you a random alias
+     (e.g. "a1b2c3d4e5f6...") – put it here WITHOUT the "b64:" prefix.
+     The real address is then not in the page at all.
+
+  Currently: test inbox (switch to the client's address before launch).
 */
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/harmonijadoma@outlook.com";
+const FORM_RECIPIENT = "b64:cGVuZWFsZWtzYW5kZXJAZ21haWwuY29t";
+
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/" +
+  (FORM_RECIPIENT.startsWith("b64:") ? atob(FORM_RECIPIENT.slice(4)) : FORM_RECIPIENT);
 
 const FORM_EMAIL_SUBJECT = "Novo sporočilo s spletne strani";
 
@@ -119,6 +130,12 @@ contactForm.addEventListener("submit", async (event) => {
     _subject:  FORM_EMAIL_SUBJECT,
     _template: "table"
   };
+
+  /* If the visitor left an e-mail address, "Reply" in your inbox goes straight to them */
+  const contactValue = formData["Telefon ali e-pošta"];
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactValue)) {
+    formData._replyto = contactValue;
+  }
 
   formSubmitButton.disabled = true;
   showFormStatus(FORM_MESSAGES.sending);
