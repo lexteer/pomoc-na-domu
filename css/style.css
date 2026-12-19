@@ -656,9 +656,12 @@ img {
   font-weight: 600;
 }
 
+/* Columns size to their content and spread edge to edge,
+   so the space left and right of the items is equal */
 .info-list {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
   gap: 24px;
 }
 
@@ -1029,7 +1032,7 @@ a.contact-value:hover {
 @media (max-width: 1100px) {
   /* 2 columns: the 6 cards fill three even rows */
   .services-grid { grid-template-columns: repeat(2, 1fr); }
-  .info-list     { grid-template-columns: repeat(2, 1fr); }
+  .info-list     { grid-template-columns: repeat(2, auto); }
 
   /* Features: 2 x 2 grid inside the card */
   .features-list {
@@ -1187,7 +1190,7 @@ a.contact-value:hover {
     padding: 28px 24px;
   }
 
-  .info-list { grid-template-columns: 1fr 1fr; }
+  .info-list { grid-template-columns: repeat(2, auto); }
 
   .about-inner { gap: 40px; }
 
