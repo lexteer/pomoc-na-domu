@@ -26,7 +26,7 @@
 
   Currently: test inbox (replace with the client's key before launch).
 */
-const FORM_ACCESS_KEY = "PASTE_ACCESS_KEY_HERE";
+const FORM_ACCESS_KEY = "6a84e58d-15e2-4ad4-a166-1591c49f3dac";
 
 const FORM_ENDPOINT = "https://api.web3forms.com/submit";
 
