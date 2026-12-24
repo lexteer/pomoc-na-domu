@@ -23,8 +23,6 @@
   web3forms.com: enter the e-mail address → "Create Access Key" → the key
   arrives by e-mail. The key is safe to have in public code: it does not
   reveal the e-mail address.
-
-  Currently: test inbox (replace with the client's key before launch).
 */
 const FORM_ACCESS_KEY = "6a84e58d-15e2-4ad4-a166-1591c49f3dac";
 
