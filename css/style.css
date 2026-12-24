@@ -1046,16 +1046,13 @@ a.contact-value:hover {
 /* =============================================================
    11. PRIVACY POLICY PAGE (zasebnost.html)
    ============================================================= */
-.legal-container {
-  max-width: 820px;
-}
-
 .legal-hero {
   padding-block: var(--hero_spacing);
   background-color: var(--hero_background);
 }
 
 .legal-intro {
+  max-width: 720px;
   margin-top: 24px;
   font-size: 17px;
   line-height: 1.75;
@@ -1072,13 +1069,21 @@ a.contact-value:hover {
   overflow-wrap: break-word;
 }
 
-.legal-text h2 {
-  margin-top: 56px;
-  font-size: 30px;
+/* Heading left, text right: fills the same width as the header and footer */
+.legal-section {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: 16px 64px;
 }
 
-.legal-text h2:first-child {
-  margin-top: 0;
+.legal-section + .legal-section {
+  margin-top: 48px;
+  padding-top: 48px;
+  border-top: 1px solid var(--card_divider);
+}
+
+.legal-text h2 {
+  font-size: 30px;
 }
 
 .legal-text h3 {
@@ -1092,6 +1097,10 @@ a.contact-value:hover {
 .legal-text ul,
 .legal-text address {
   margin-top: 16px;
+}
+
+.legal-text .legal-body > :first-child {
+  margin-top: 0;
 }
 
 .legal-text ul {
@@ -1199,6 +1208,8 @@ a.contact-value:hover {
     grid-template-columns: 1fr;
     gap: 56px;
   }
+
+  .legal-section { grid-template-columns: 1fr; }
 
   .hero-media {
     max-width: 380px;
