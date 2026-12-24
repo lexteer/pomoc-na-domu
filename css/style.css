@@ -12,7 +12,8 @@
    8.  About section
    9.  Contact section
    10. Footer section
-   11. Responsive (tablet & mobile)
+   11. Privacy policy page
+   12. Responsive (tablet & mobile)
    ============================================================= */
 
 
@@ -280,6 +281,17 @@ img {
 .button-outline:hover {
   background-color: var(--button_outline_background_hover);
   border-color: var(--button_outline_border_hover);
+}
+
+/* ---------- Links inside running text ---------- */
+.text-link {
+  color: var(--primary_color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.text-link:hover {
+  color: var(--primary_color_hover);
 }
 
 /* ---------- Small label above section titles ---------- */
@@ -921,6 +933,13 @@ a.contact-value:hover {
   padding: 16px;
 }
 
+.form-note {
+  margin-top: 16px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--muted_text);
+}
+
 .form-status {
   min-height: 1.4em;
   margin-top: 16px;
@@ -1025,7 +1044,84 @@ a.contact-value:hover {
 
 
 /* =============================================================
-   11. RESPONSIVE
+   11. PRIVACY POLICY PAGE (zasebnost.html)
+   ============================================================= */
+.legal-container {
+  max-width: 820px;
+}
+
+.legal-hero {
+  padding-block: var(--hero_spacing);
+  background-color: var(--hero_background);
+}
+
+.legal-intro {
+  margin-top: 24px;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.legal-date {
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--muted_text);
+}
+
+.legal-text {
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+.legal-text h2 {
+  margin-top: 56px;
+  font-size: 30px;
+}
+
+.legal-text h2:first-child {
+  margin-top: 0;
+}
+
+.legal-text h3 {
+  margin-top: 28px;
+  font-family: var(--font_body);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.legal-text p,
+.legal-text ul,
+.legal-text address {
+  margin-top: 16px;
+}
+
+.legal-text ul {
+  padding-left: 22px;
+  list-style: disc;
+}
+
+.legal-text li::marker {
+  color: var(--primary_color);
+}
+
+.legal-text li + li {
+  margin-top: 8px;
+}
+
+.legal-text strong {
+  font-weight: 600;
+  color: var(--heading_text);
+}
+
+.legal-text .legal-card {
+  padding: 24px 28px;
+  background-color: var(--info_box_background);
+  border-radius: var(--radius_card);
+  font-style: normal;
+}
+
+
+/* =============================================================
+   12. RESPONSIVE
    ============================================================= */
 
 /* ---------- Small laptops ---------- */
