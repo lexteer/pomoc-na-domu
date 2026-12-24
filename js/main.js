@@ -23,8 +23,6 @@
   web3forms.com: enter the e-mail address → "Create Access Key" → the key
   arrives by e-mail. The key is safe to have in public code: it does not
   reveal the e-mail address.
-
-  Currently: test inbox (replace with the client's key before launch).
 */
 const FORM_ACCESS_KEY = "6a84e58d-15e2-4ad4-a166-1591c49f3dac";
 
@@ -85,10 +83,11 @@ window.addEventListener("resize", () => {
 /* =============================================================
    3. CONTACT FORM
    ============================================================= */
+/* Only the homepage has the form; the "?." below lets this script run on other pages too */
 const contactForm = document.querySelector("#contact-form");
 const formStatus = document.querySelector("#form-status");
-const formSubmitButton = contactForm.querySelector(".form-submit");
-const formRequiredInputs = contactForm.querySelectorAll("[required]");
+const formSubmitButton = contactForm?.querySelector(".form-submit");
+const formRequiredInputs = contactForm?.querySelectorAll("[required]") ?? [];
 
 function showFormStatus(message, type = "") {
   formStatus.textContent = message;
@@ -110,7 +109,7 @@ formRequiredInputs.forEach((input) => {
   input.addEventListener("input", () => input.classList.remove("is-invalid"));
 });
 
-contactForm.addEventListener("submit", async (event) => {
+contactForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   if (!validateForm()) {
