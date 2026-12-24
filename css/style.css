@@ -1086,13 +1086,6 @@ a.contact-value:hover {
   font-size: 30px;
 }
 
-.legal-text h3 {
-  margin-top: 28px;
-  font-family: var(--font_body);
-  font-size: 17px;
-  font-weight: 600;
-}
-
 .legal-text p,
 .legal-text ul,
 .legal-text address {
